@@ -224,7 +224,7 @@ partial interface XRSession {
 <div class="algorithm" data-algorithm="request-light-probe">
 When the <dfn method for="XRSession">requestLightProbe(|options|)</dfn> method is invoked on {{XRSession}} |session|, the user agent MUST run the following steps:
   1. Let |promise| be [=a new Promise=].
-  1. If the [=light-estimation=] feature descriptor is not [=list/contain|contained=] in the |session|'s [=XRSession/list of enabled features=], [=/reject=] |promise| with {{NotSupportedError}} and abort these steps.
+  1. If the [=light-estimation=] feature descriptor is not [=list/contain|contained=] in the |session|'s [=XRSession/list of enabled features=], [=/reject=] |promise| with {{NotSupportedError}} and return |promise|.
   1. If |session|’s {{XRSession/ended}} value is <code>true</code>, throw an {{InvalidStateError}} and abort these steps.
 
     <dl class="switch">
@@ -240,6 +240,8 @@ When the <dfn method for="XRSession">requestLightProbe(|options|)</dfn> method i
         1. [=Reject=] |promise| with a "{{NotSupportedError}}" {{DOMException}}
       </dd>
     </dl>
+
+  1. Return |promise|.
 
 </div>
 
